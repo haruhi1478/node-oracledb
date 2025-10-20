@@ -88,32 +88,7 @@ bool njsBaton_commonConnectProcessArgs(njsBaton *baton, napi_env env,
 // calls should be avoided. The baton is destroyed after the assigned routine
 // is called.
 //-----------------------------------------------------------------------------
-static void njsBaton_completeAsync(napi_env env, napi_status ignoreStatus,
-        void *data)
-{
-    njsBaton *baton = (njsBaton*) data;
-    napi_status status;
-    napi_value result;
-
-    // call helper to perform actual work; report error if any occurs
-    if (!njsBaton_completeAsyncHelper(baton, env, &result)) {
-        njsBaton_reportError(baton, env);
-        return;
-    }
-
-    // resolve promise
-    status = napi_resolve_deferred(env, baton->deferred, result);
-    if (status != napi_ok)
-        njsUtils_genericThrowError(env, __FILE__, __LINE__);
-    njsBaton_free(baton, env);
-}
-
-
-//-----------------------------------------------------------------------------
-// njsBaton_completeAsyncHelper()
-//   Helper for njsBaton_completeAsync() which performs all of the work except
-// for invoking the callback.
-//-----------------------------------------------------------------------------
+]---------------------------------------------------
 static bool njsBaton_completeAsyncHelper(njsBaton *baton, napi_env env,
         napi_value *result)
 {
